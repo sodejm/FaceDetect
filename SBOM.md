@@ -1,0 +1,5 @@
+# Software bill of materials
+
+`sbom.cdx.json` is a deterministic CycloneDX 1.6 inventory of the tracked Python scripts, example images, cascade XML, and identified direct runtime dependencies. The repository has no dependency lockfile: Python and the imported OpenCV `cv2` module are unpinned; the README mentions OpenCV 3 but does not establish the installed distribution or version. This inventory excludes installed and transitive packages, OS libraries, CI tools, and external runtime files. It does not establish that the scripts run or that the cascade and images have complete provenance.
+
+When a reviewed file changes, review dependencies and inventory scope, update the corresponding hash and inventory in `scripts/generate_sbom.py`, regenerate the SBOM, and commit both. New non-Markdown tracked files require review and inclusion in the inventory scope; additional Markdown is treated as documentation and any dependency declarations there must be added to the reviewed inventory. Run `python3 scripts/generate_sbom.py --check` to verify the committed file. The SBOM freshness check runs on pull requests.

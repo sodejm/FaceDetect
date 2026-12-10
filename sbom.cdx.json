@@ -1,0 +1,170 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "repository:sodejm/FaceDetect",
+      "name": "FaceDetect",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/sodejm/FaceDetect"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "framework",
+      "bom-ref": "runtime:python",
+      "name": "Python",
+      "description": "Direct runtime; version is not pinned."
+    },
+    {
+      "type": "library",
+      "bom-ref": "module:cv2",
+      "name": "cv2 (OpenCV)",
+      "description": "Direct import; OpenCV 3 is mentioned in README. Distribution and version are not pinned."
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:abba.png",
+      "name": "abba.png",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d2db807a443de7b42f2c5732d8e77393c24f4a3a2f50bd712f9f59cdf6b0b84c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:abba_face_detected.jpg",
+      "name": "abba_face_detected.jpg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33f209d8b5e62a87715db61c5c0f2debf1097a6f2daf9bf75e33bfd54a5959c6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:face_detect.py",
+      "name": "face_detect.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "825ff985ce3e57c234ee3305d6c56322b879856391e8aa653d8625518a136e7d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:face_detect_cv3.py",
+      "name": "face_detect_cv3.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "04cd91a00b88f7f8bf5e7c37d95481c363a358cc2ed9e57e3ed3f89697d688b7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:haarcascade_frontalface_default.xml",
+      "name": "haarcascade_frontalface_default.xml",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:little_mix_right.jpg",
+      "name": "little_mix_right.jpg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e61e16049c39a058c23cfb9298616845185b11b5ef35d0985231f7c9574363ee"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:little_mix_wrong.jpg",
+      "name": "little_mix_wrong.jpg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dac0a32146cad2e77f4bf901a95601090657044cdb14b1ba66c0fe1e357c447"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:the_saturdays_right.jpg",
+      "name": "the_saturdays_right.jpg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e61e16049c39a058c23cfb9298616845185b11b5ef35d0985231f7c9574363ee"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:the_saturdays_wrong.jpg",
+      "name": "the_saturdays_wrong.jpg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dac0a32146cad2e77f4bf901a95601090657044cdb14b1ba66c0fe1e357c447"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "repository:sodejm/FaceDetect",
+      "dependsOn": [
+        "file:abba.png",
+        "file:abba_face_detected.jpg",
+        "file:face_detect.py",
+        "file:face_detect_cv3.py",
+        "file:haarcascade_frontalface_default.xml",
+        "file:little_mix_right.jpg",
+        "file:little_mix_wrong.jpg",
+        "file:the_saturdays_right.jpg",
+        "file:the_saturdays_wrong.jpg",
+        "module:cv2",
+        "runtime:python"
+      ]
+    },
+    {
+      "ref": "file:face_detect.py",
+      "dependsOn": [
+        "runtime:python",
+        "module:cv2"
+      ]
+    },
+    {
+      "ref": "file:face_detect_cv3.py",
+      "dependsOn": [
+        "runtime:python",
+        "module:cv2"
+      ]
+    },
+    {
+      "ref": "runtime:python"
+    },
+    {
+      "ref": "module:cv2"
+    }
+  ]
+}
